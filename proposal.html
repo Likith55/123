@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal — Varsha, will you be mine?</title>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* ---------- Heart with ECG line ---------- */
+.heartbeat-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+/* animated heart */
+.heart {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  background: #ff6b8a;
+  transform: rotate(-45deg);
+  animation: beat 1s infinite ease-in-out;
+  box-shadow: 0 0 40px rgba(255,107,138,.4);
+}
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: #ff6b8a;
+  border-radius: 50%;
+}
+.heart::before { top: -90px; left: 0; }
+.heart::after  { left: 90px; top: 0; }
+
+@keyframes beat {
+  0%, 100% { transform: rotate(-45deg) scale(1); }
+  50% { transform: rotate(-45deg) scale(1.1); }
+}
+
+/* ECG line beside heart */
+.ecg {
+  position: relative;
+  width: 300px;
+  height: 120px;
+  overflow: hidden;
+}
+.ecg svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 200%; height: 100%;
+  animation: moveLine 3s linear infinite;
+}
+@keyframes moveLine {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Responsive tweaks */
+@media (max-width:600px){
+  .heart { width: 140px; height: 140px; }
+  .heart::before, .heart::after { width: 140px; height: 140px; }
+  .ecg { width: 260px; height: 100px; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <div class="brand">For Varsha</div>
+    <div>
+      <a href="index.html">Letter</a>
+      <a href="story.html">Our Story</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="proposal.html">Proposal</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container center">
+  <h1 class="script">My heart beats only for you</h1>
+
+  <div class="heartbeat-section">
+    <!-- ❤️ clean beating heart -->
+    <div class="heart"></div>
+
+    <div class="ecg">
+      <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
+        <polyline fill="none" stroke="#ff6b8a" stroke-width="3"
+          points="0,60 60,60 90,30 120,90 150,60 210,60 240,55 270,65 300,60 330,60 
+          360,30 390,90 420,60 480,60 510,30 540,90 570,60 630,60 660,30 690,90 720,60 
+          780,60 810,30 840,90 870,60 930,60 960,30 990,90 1020,60 1080,60 1110,30 
+          1140,90 1170,60 1230,60 1260,30 1290,90 1320,60 1380,60 1410,30 1440,90 
+          1470,60 1500,60 1530,30 1560,90 1590,60 1650,60 1680,30 1710,90 1740,60 
+          1800,60 1830,30 1860,90 1890,60 1950,60 1980,30 2010,90 2040,60">
+        </polyline>
+      </svg>
+    </div>
+  </div>
+
+  <p class="subtitle">Every heartbeat whispers your name.</p>
+  <h1 class="script">Varsha, will you be mine forever?</h1>
+  <a class="cta" href="index.html">Yes, take me home ♥</a>
+</div>
+
+<footer>Made with love, for Varsha.</footer>
+</body>
+</html>
